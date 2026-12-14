@@ -13,6 +13,7 @@ Central index for this project's planning docs, requirements, and design artifac
 - [[Medical-timeline-MVP-plan]] — original two-phase MVP plan (Phase 1 core product, Phase 2 automation/n8n)
 - [[Medical-Timeline-Phase1-Implementation-Plan]] — detailed Phase 1 build plan (data model, modules, API, sprints)
 - [[Architecture]] — current system architecture: component diagram, data model, API contract, data flow, security, key decisions
+- [[ai-agent-runtime]] — how the "Ask AI" chat works end to end: diagrams, tool-calling loop, providers, config
 
 ## 📋 Product Requirements (PRDs)
 

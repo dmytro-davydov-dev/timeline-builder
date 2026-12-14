@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import type { DataSourceOptions } from 'typeorm';
+import * as fs from 'fs';
 import * as path from 'path';
 // Unused directly — forces sql.js into serverless bundlers' dependency trace.
 // TypeORM loads its driver package via a dynamic `require(driverPackage)`
@@ -74,12 +75,16 @@ function buildDataSourceOptions(config: ConfigService): DataSourceOptions {
       synchronize: true, // Phase 1 only — replace with migrations before Phase 2.
     };
   }
+  const location = path.resolve(
+    process.cwd(),
+    config.get<string>('DATABASE_PATH', defaultDatabasePath),
+  );
+  // sql.js's autoSave writes the file but won't create missing parent
+  // directories (e.g. the gitignored ./data on a fresh checkout) -> ENOENT.
+  fs.mkdirSync(path.dirname(location), { recursive: true });
   return {
     type: 'sqljs',
-    location: path.resolve(
-      process.cwd(),
-      config.get<string>('DATABASE_PATH', defaultDatabasePath),
-    ),
+    location,
     autoSave: true,
     entities: [Case, Milestone, MedicalEvent],
     synchronize: true, // Phase 1 only — replace with migrations before Phase 2.
