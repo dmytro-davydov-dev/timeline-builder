@@ -3,8 +3,6 @@ import { apiClient } from './client';
 import type {
   Case,
   CaseStatistics,
-  ChatResponse,
-  ChatTurn,
   EventFilters,
   GroupedByBodyPart,
   GroupedByDay,
@@ -147,17 +145,5 @@ export function useGroupedByDay(caseId: string | undefined) {
       return data;
     },
     enabled: Boolean(caseId),
-  });
-}
-
-export function useChat(caseId: string | undefined) {
-  return useMutation({
-    mutationFn: async (input: { message: string; history: ChatTurn[] }) => {
-      const { data } = await apiClient.post<ChatResponse>(
-        `/cases/${caseId}/chat`,
-        input,
-      );
-      return data;
-    },
   });
 }

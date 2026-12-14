@@ -84,8 +84,3 @@ export interface ChatTurn {
   content: string;
 }
 
-export interface ChatResponse {
-  reply: string;
-  referencedEventIds: string[];
-  toolCalls: { name: string; args: Record<string, unknown> }[];
-}
